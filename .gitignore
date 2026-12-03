@@ -24,7 +24,11 @@ dist-ssr
 *.sw?
 
 # Claude
-.claude
+.claude/*
+# the content skills are part of the repo, the rest of .claude stays local
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/add-*/
 AGENTS.md
 .worktrees/
 .playwright-mcp/

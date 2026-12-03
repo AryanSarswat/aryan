@@ -18,4 +18,4 @@ The block between the `---` lines takes one `key: value` per line. Lists are wri
 
 `npm test` loads every file and fails on a missing field, an unknown category, an end year before the start, or an image, logo or essay figure with no file behind it. The same tests run on every pull request, and main only accepts pull requests that pass them.
 
-With Claude Code, the `add-project`, `add-experience` and `add-essay` skills do all of this from the content you provide. They live in `.claude/skills/`, which git ignores, so they exist only on the machine that has them.
+With Claude Code, the `add-project`, `add-experience` and `add-essay` skills do all of this from the content you provide. They live in `.claude/skills/` and come with the repo.
