@@ -83,7 +83,7 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
           </button>
           {projects.map((q, i) => (
             <button
-              key={q.id}
+              key={q.title}
               className="carousel__dot num"
               aria-label={q.title}
               aria-current={i === index}

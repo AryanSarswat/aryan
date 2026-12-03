@@ -3,16 +3,9 @@ import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 import { useCssColor } from "../../hooks/useCssColor";
 import { useBuilt } from "./useBuilt";
+import { logos, yearLabel, type Experience } from "../../data/experiences";
 
 const base = import.meta.env.BASE_URL;
-
-// Aspect ratios from each file's viewBox or pixel size: gatech.svg has no width/height to read.
-const LOGOS: Record<string, { src: string; aspect: number }> = {
-  "Expedia Group": { src: `${base}career/expedia.svg`, aspect: 836 / 664 },
-  "Georgia Institute of Technology": { src: `${base}career/gatech.svg`, aspect: 720 / 162 },
-  "A*STAR": { src: `${base}career/astar.png`, aspect: 530 / 196 },
-  "National University of Singapore": { src: `${base}career/nus.svg`, aspect: 167 / 213 },
-};
 
 const GAP = 6; // distance between plates along the path
 const side = (i: number) => (i % 2 ? 1 : -1);
@@ -45,15 +38,10 @@ function plateTexture(img: HTMLImageElement, aspect: number, year: string) {
   return t;
 }
 
-interface Stop {
-  company: string;
-  year: string;
-}
-
-function Plates({ items }: { items: Stop[] }) {
-  const images = useLoader(THREE.ImageLoader, items.map((it) => LOGOS[it.company].src));
+function Plates({ items }: { items: Experience[] }) {
+  const images = useLoader(THREE.ImageLoader, items.map((it) => `${base}${logos[it.company].src}`));
   const textures = useMemo(
-    () => items.map((it, i) => plateTexture(images[i], LOGOS[it.company].aspect, it.year)),
+    () => items.map((it, i) => plateTexture(images[i], logos[it.company].aspect, yearLabel(it))),
     [items, images]
   );
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
@@ -101,7 +89,7 @@ function Rig({ tRef, n }: { tRef: MutableRefObject<number>; n: number }) {
 }
 
 interface Props {
-  items: Stop[];
+  items: Experience[];
   tRef: MutableRefObject<number>;
   active: boolean;
 }
@@ -109,6 +97,7 @@ interface Props {
 export default function FlightScene({ items, tRef, active }: Props) {
   const paper = useCssColor("--color-paper");
   const rule = useCssColor("--color-rule");
+  const floor = (items.length - 1) * GAP + 40; // runs 20 past both ends, where the fog has closed in
   return (
     <Canvas
       flat
@@ -118,7 +107,7 @@ export default function FlightScene({ items, tRef, active }: Props) {
       gl={{ alpha: true }}
     >
       <fog attach="fog" args={[paper, 5, 20]} />
-      <gridHelper args={[60, 60, rule, rule]} position={[0, -1.4, -GAP * 2]} />
+      <gridHelper args={[floor, floor, rule, rule]} position={[0, -1.4, (-(items.length - 1) * GAP) / 2]} />
       <Plates items={items} />
       <Rig tRef={tRef} n={items.length} />
     </Canvas>
