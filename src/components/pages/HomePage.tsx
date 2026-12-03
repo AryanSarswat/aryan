@@ -4,7 +4,8 @@ import { part } from "../../lib/agentBuild";
 import Sig from "../ui/Sig";
 
 const HOME = "src/components/pages/HomePage.tsx";
-const role = experiences.find(isCurrent);
+// the ongoing role that started last, so adding a new job updates the hero even before the old one gets an end year
+const role = experiences.filter(isCurrent).sort((a, b) => b.start - a.start)[0];
 
 export default function HomePage() {
   const [time, setTime] = useState("");
@@ -44,7 +45,7 @@ export default function HomePage() {
         </div>
         <div className="hero__meta">
           {role && (
-            <span {...part("planner", "box", "set the role from experiences.ts")} data-src="src/data/experiences.ts">
+            <span {...part("planner", "box", `set the role from ${role.slug}.md`)} data-src={`src/content/experiences/${role.slug}.md`}>
               {role.title}, {role.company}
             </span>
           )}

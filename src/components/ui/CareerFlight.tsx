@@ -47,11 +47,11 @@ export default function CareerFlight({ items }: { items: Experience[] }) {
       <ol className="flight__steps" ref={stepsRef}>
         {items.map((exp, i) => (
           <li
-            key={`${exp.company}-${exp.title}`}
+            key={exp.slug}
             className="flight__step"
             aria-current={i === active ? "step" : undefined}
             {...part("builder", "box", `added ${exp.title}, ${exp.company}`)}
-            data-src="src/data/experiences.ts"
+            data-src={`src/content/experiences/${exp.slug}.md`}
           >
             <span className="record__year">{yearLabel(exp)}</span>
             <h3>{exp.title}</h3>

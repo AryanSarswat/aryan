@@ -30,7 +30,7 @@ export default function WorkPage() {
             <a
               className="work-lead"
               {...part("builder", "box", `featured ${lead.title}`)}
-              data-src="src/data/projects.ts"
+              data-src={`src/content/projects/${lead.slug}.md`}
               href={lead.link}
               target="_blank"
               rel="noopener noreferrer"
@@ -50,10 +50,10 @@ export default function WorkPage() {
             <div>
               {rest.map((p, i) => (
                 <a
-                  key={p.title}
+                  key={p.slug}
                   className="work-row"
                   {...part("builder", "box", `added ${p.title}`)}
-                  data-src="src/data/projects.ts"
+                  data-src={`src/content/projects/${p.slug}.md`}
                   href={p.link}
                   target="_blank"
                   rel="noopener noreferrer"

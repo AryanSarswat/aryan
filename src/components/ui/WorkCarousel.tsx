@@ -61,7 +61,7 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
       </div>
 
       <div className="carousel__bar">
-        <div aria-live="polite" {...part("writer", "box", "captioned the front project")} data-src="src/data/projects.ts">
+        <div aria-live="polite" {...part("writer", "box", "captioned the front project")} data-src={`src/content/projects/${p.slug}.md`}>
           <p className="carousel__count num">
             {pad(index + 1)} / {pad(n)}
           </p>
@@ -83,7 +83,7 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
           </button>
           {projects.map((q, i) => (
             <button
-              key={q.title}
+              key={q.slug}
               className="carousel__dot num"
               aria-label={q.title}
               aria-current={i === index}

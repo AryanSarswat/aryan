@@ -1,77 +1,44 @@
-/**
- * To add an entry: append it to `experiences` in any order, the page sorts it.
- * A new organisation also needs its logo in public/career/ and a line in `logos`.
- */
+import { readMarkdown, slugOf } from "../lib/frontmatter";
 
-/** Logos for the Career flythrough: a path under public/ and the image's width over its height. */
-export const logos = {
-  "Expedia Group": { src: "career/expedia.svg", aspect: 836 / 664 },
-  // gatech.svg has no width/height, so its aspect comes from the viewBox
-  "Georgia Institute of Technology": { src: "career/gatech.svg", aspect: 720 / 162 },
-  "A*STAR": { src: "career/astar.png", aspect: 530 / 196 },
-  "National University of Singapore": { src: "career/nus.svg", aspect: 167 / 213 },
-} satisfies Record<string, { src: string; aspect: number }>;
+const CATEGORIES = ["Industry", "Internship", "Academic", "Education", "Research"] as const;
 
+/** One role or degree per file in src/content/experiences/; see src/content/templates/experience.md. */
 export interface Experience {
+  slug: string;
   title: string;
-  company: keyof typeof logos;
+  company: string;
+  /** A path under public/; an SVG needs width and height on its root so the flythrough can size it. */
+  logo: string;
   /** "Education" draws its span in amber; the rest use the accent. */
-  category: "Industry" | "Internship" | "Academic" | "Education" | "Research";
+  category: (typeof CATEGORIES)[number];
   description: string;
   start: number;
-  /** Last year, inclusive. Leave it out while the role is ongoing. */
+  /** Last year, inclusive. Left out while the role is ongoing. */
   end?: number;
 }
 
-export const experiences: Experience[] = [
-  {
-    title: "Machine Learning Scientist II",
-    company: "Expedia Group",
-    category: "Industry",
-    description: "I build LLM evaluation frameworks and agentic prompt engineering platforms, and I lead ChatGPT MCP server integrations.",
-    start: 2025, // assumed from the MS end date; confirm
-  },
-  {
-    title: "Machine Learning Science Intern",
-    company: "Expedia Group",
-    category: "Internship",
-    description: "I built Image2Text pipelines with VLMs and shipped an image ranking system that produced a significant revenue lift.",
-    start: 2024,
-    end: 2024,
-  },
-  {
-    title: "Graduate Teaching Assistant",
-    company: "Georgia Institute of Technology",
-    category: "Academic",
-    description: "Teaching assistant for Deep Learning. I wrote transformer assignments, held office hours, and mentored course projects.",
-    start: 2024,
-    end: 2025,
-  },
-  {
-    title: "Master of Science in CS",
-    company: "Georgia Institute of Technology",
-    category: "Education",
-    description: "GPA 4.0/4.0, specializing in AI, Perception, and Natural Systems.",
-    start: 2023,
-    end: 2025,
-  },
-  {
-    title: "Research Assistant",
-    company: "A*STAR",
-    category: "Research",
-    description: "I built deepfake detection models and scalable video processing pipelines.",
-    start: 2022,
-    end: 2023,
-  },
-  {
-    title: "Bachelor of Computing",
-    company: "National University of Singapore",
-    category: "Education",
-    description: "Distinction in AI and the University Scholar Programme (top 1%).",
-    start: 2019,
-    end: 2023,
-  },
-];
+const files = import.meta.glob("../content/experiences/*.md", { query: "?raw", import: "default", eager: true });
+
+export function toExperience(raw: string, path: string): Experience {
+  const md = readMarkdown(raw, path);
+  const category = md.need("category");
+  const start = md.needNum("start");
+  const end = md.num("end");
+  if (!CATEGORIES.some((c) => c === category)) md.fail(`category must be one of ${CATEGORIES.join(", ")}`);
+  if (end !== undefined && end < start) md.fail("end is before start");
+  return {
+    slug: slugOf(path),
+    title: md.need("title"),
+    company: md.need("company"),
+    logo: md.need("logo"),
+    category: category as Experience["category"],
+    description: md.body.replace(/\s+/g, " ") || md.fail("needs a description below the frontmatter"),
+    start,
+    end,
+  };
+}
+
+export const experiences = Object.entries(files).map(([path, raw]) => toExperience(raw as string, path));
 
 export const isCurrent = (e: Experience) => e.end === undefined;
 

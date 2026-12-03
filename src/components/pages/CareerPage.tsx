@@ -28,10 +28,10 @@ export default function CareerPage() {
           <div className="record">
             {oldestFirst.map((exp) => (
               <article
-                key={`${exp.company}-${exp.title}`}
+                key={exp.slug}
                 className={`record__row${isCurrent(exp) ? " record__row--current" : ""}`}
                 {...part("builder", "box", `added ${exp.title}, ${exp.company}`)}
-                data-src="src/data/experiences.ts"
+                data-src={`src/content/experiences/${exp.slug}.md`}
               >
                 <span className="record__year">{yearLabel(exp)}</span>
                 <div>
