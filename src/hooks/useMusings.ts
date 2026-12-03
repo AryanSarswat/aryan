@@ -1,3 +1,6 @@
+import { readMarkdown, slugOf } from "../lib/frontmatter";
+
+/** One essay per folder in src/content/musings/; see src/content/templates/essay.md. */
 export interface Musing {
   slug: string;
   title: string;
@@ -9,34 +12,7 @@ export interface Musing {
   content: string;
 }
 
-function parseFrontmatter(raw: string, slug: string): Musing {
-  const parts = raw.split("---");
-  const fm = parts[1] ?? "";
-  const content = parts.slice(2).join("---").trim();
-
-  const get = (key: string): string => {
-    const m = fm.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
-    return m ? m[1].trim() : "";
-  };
-
-  const tagsLine = get("tags");
-  const tags = tagsLine
-    .replace(/^\[|\]$/g, "")
-    .split(",")
-    .map((t) => t.trim())
-    .filter(Boolean);
-
-  return {
-    slug,
-    title: get("title"),
-    date: get("date"),
-    readTime: get("readTime") || "5 min",
-    tags,
-    description: get("description"),
-    featured: get("featured") === "true",
-    content,
-  };
-}
+const WORDS_PER_MINUTE = 220;
 
 const rawFiles = import.meta.glob("../content/musings/*/index.md", {
   query: "?raw",
@@ -44,10 +20,22 @@ const rawFiles = import.meta.glob("../content/musings/*/index.md", {
   eager: true,
 }) as Record<string, string>;
 
-export const musings: Musing[] = Object.entries(rawFiles)
-  .map(([path, raw]) => {
-    const match = path.match(/\/musings\/([^/]+)\/index\.md$/);
-    const slug = match ? match[1] : "";
-    return parseFrontmatter(raw, slug);
-  })
+export function toMusing(raw: string, path: string): Musing {
+  const md = readMarkdown(raw, path);
+  const date = md.need("date");
+  if (Number.isNaN(Date.parse(date))) md.fail("date must look like 2025-01-15");
+  return {
+    slug: slugOf(path),
+    title: md.need("title"),
+    date,
+    readTime: md.str("readTime") ?? `${Math.max(1, Math.round(md.body.split(/\s+/).length / WORDS_PER_MINUTE))} min`,
+    tags: md.list("tags"),
+    description: md.need("description"),
+    featured: md.str("featured") === "true",
+    content: md.body,
+  };
+}
+
+export const musings = Object.entries(rawFiles)
+  .map(([path, raw]) => toMusing(raw, path))
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

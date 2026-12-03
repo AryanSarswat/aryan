@@ -1,25 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { byEndYear, experiences, logos, spanOf, yearLabel, type Experience } from "./experiences";
+import template from "../content/templates/experience.md?raw";
+import { publicFiles } from "../testing/publicFiles";
+import { byEndYear, experiences, spanOf, toExperience, yearLabel, type Experience } from "./experiences";
 
-// Paths under public/; the glob is lazy, so no file is loaded.
-const publicFiles = Object.keys(import.meta.glob("/public/**/*")).map((p) => p.slice("/public/".length));
+const svgs = import.meta.glob("/public/**/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 const entry = (start: number, end?: number): Experience => ({
+  slug: `${start}-${end ?? "now"}`,
   title: `${start} to ${end ?? "now"}`,
   company: "A*STAR",
+  logo: "career/astar.png",
   category: "Research",
   description: "",
   start,
   end,
 });
 
-describe("experiences data", () => {
-  it("has a logo file for every organisation, or its flythrough plate fails to load", () => {
-    for (const logo of Object.values(logos)) expect(publicFiles).toContain(logo.src);
+describe("experience files", () => {
+  it("point every logo at a file under public/, or its flythrough plate fails to load", () => {
+    for (const e of experiences) expect(publicFiles, e.slug).toContain(e.logo);
   });
 
-  it("never ends an entry before it starts", () => {
-    for (const e of experiences) expect(e.end ?? e.start, e.title).toBeGreaterThanOrEqual(e.start);
+  it("give every SVG logo a width and height, which the flythrough reads to size the plate", () => {
+    for (const e of experiences.filter((e) => e.logo.endsWith(".svg"))) {
+      const root = svgs[`/public/${e.logo}`].match(/<svg[^>]*>/)![0];
+      expect(root, e.logo).toMatch(/\swidth="[\d.]+"/);
+      expect(root, e.logo).toMatch(/\sheight="[\d.]+"/);
+    }
+  });
+
+  it("start from a template that parses as it stands", () => {
+    expect(toExperience(template, "templates/experience.md").title).toBe("Role or degree");
+  });
+
+  it("reject an unknown category, which would draw the wrong bar colour", () => {
+    expect(() => toExperience(template.replace("category: Industry", "category: industry"), "x.md")).toThrow("category must be one of");
+  });
+
+  it("reject an end year before the start", () => {
+    expect(() => toExperience(template.replace("end: 2026", "end: 2020"), "x.md")).toThrow("end is before start");
   });
 });
 

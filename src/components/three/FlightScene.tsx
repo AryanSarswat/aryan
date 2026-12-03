@@ -3,7 +3,7 @@ import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 import { useCssColor } from "../../hooks/useCssColor";
 import { useBuilt } from "./useBuilt";
-import { logos, yearLabel, type Experience } from "../../data/experiences";
+import { yearLabel, type Experience } from "../../data/experiences";
 
 const base = import.meta.env.BASE_URL;
 
@@ -39,9 +39,9 @@ function plateTexture(img: HTMLImageElement, aspect: number, year: string) {
 }
 
 function Plates({ items }: { items: Experience[] }) {
-  const images = useLoader(THREE.ImageLoader, items.map((it) => `${base}${logos[it.company].src}`));
+  const images = useLoader(THREE.ImageLoader, items.map((it) => base + it.logo));
   const textures = useMemo(
-    () => items.map((it, i) => plateTexture(images[i], logos[it.company].aspect, yearLabel(it))),
+    () => items.map((it, i) => plateTexture(images[i], images[i].width / images[i].height, yearLabel(it))),
     [items, images]
   );
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
