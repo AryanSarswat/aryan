@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { experiences } from "../../data/experiences";
+import { experiences, isCurrent } from "../../data/experiences";
 import { part } from "../../lib/agentBuild";
 import Sig from "../ui/Sig";
 
 const HOME = "src/components/pages/HomePage.tsx";
-const role = experiences.find((e) => e.isCurrent);
+const role = experiences.find(isCurrent);
 
 export default function HomePage() {
   const [time, setTime] = useState("");

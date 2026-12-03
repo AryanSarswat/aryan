@@ -1,25 +1,14 @@
-import { useMemo } from "react";
-import { experiences } from "../../data/experiences";
+import { byEndYear, experiences, isCurrent, yearLabel } from "../../data/experiences";
 import CareerFlight from "../ui/CareerFlight";
 import RecordSpan, { spanRange } from "../ui/RecordSpan";
 import { useRich3D } from "../../hooks/useRich3D";
 import { part } from "../../lib/agentBuild";
 import Sig from "../ui/Sig";
 
+const oldestFirst = [...experiences].sort(byEndYear);
+
 export default function CareerPage() {
   const rich = useRich3D();
-  const sorted = useMemo(() => {
-    return [...experiences].sort((a, b) => {
-      const ya = a.year.toLowerCase().includes("present")
-        ? 9999
-        : parseInt(a.year.split(/[-–]/).pop() || "0") || 0;
-      const yb = b.year.toLowerCase().includes("present")
-        ? 9999
-        : parseInt(b.year.split(/[-–]/).pop() || "0") || 0;
-      return yb - ya;
-    });
-  }, []);
-  const oldestFirst = useMemo(() => [...sorted].reverse(), [sorted]);
 
   return (
     <section id="career" className="page-section" data-src="src/components/pages/CareerPage.tsx">
@@ -40,11 +29,11 @@ export default function CareerPage() {
             {oldestFirst.map((exp) => (
               <article
                 key={`${exp.company}-${exp.title}`}
-                className={`record__row${exp.isCurrent ? " record__row--current" : ""}`}
+                className={`record__row${isCurrent(exp) ? " record__row--current" : ""}`}
                 {...part("builder", "box", `added ${exp.title}, ${exp.company}`)}
                 data-src="src/data/experiences.ts"
               >
-                <span className="record__year">{exp.year}</span>
+                <span className="record__year">{yearLabel(exp)}</span>
                 <div>
                   <h3>{exp.title}</h3>
                   <p className="record__company">{exp.company}</p>

@@ -6,19 +6,11 @@ import Sig from "../ui/Sig";
 
 const base = import.meta.env.BASE_URL;
 
-const stills: Record<number, string> = {
-  1: `${base}cobalt/cobalt-still.jpg`,
-  3: `${base}zero_shot_policy/mt10-still.jpg`,
-};
-
-function imageFor(project: (typeof projects)[number]) {
-  return stills[project.id] ?? project.image;
-}
+const images = projects.map((p) => base + p.image);
 
 export default function WorkPage() {
   const [lead, ...rest] = projects;
-  const images = projects.map(imageFor);
-  const spin = useRich3D() && images.every((src): src is string => !!src);
+  const spin = useRich3D();
 
   return (
     <section id="work" className="page-section" data-src="src/components/pages/WorkPage.tsx">
@@ -44,7 +36,7 @@ export default function WorkPage() {
               rel="noopener noreferrer"
             >
               <div className="work-lead__media">
-                <img src={imageFor(lead)} alt={`${lead.title} preview`} loading="eager" />
+                <img src={images[0]} alt={`${lead.title} preview`} loading="eager" />
               </div>
               <div>
                 <h3>{lead.title}</h3>
@@ -58,7 +50,7 @@ export default function WorkPage() {
             <div>
               {rest.map((p, i) => (
                 <a
-                  key={p.id}
+                  key={p.title}
                   className="work-row"
                   {...part("builder", "box", `added ${p.title}`)}
                   data-src="src/data/projects.ts"
@@ -68,7 +60,7 @@ export default function WorkPage() {
                 >
                   <span className="num">{String(i + 2).padStart(2, "0")}</span>
                   <div className="work-row__thumb">
-                    <img src={imageFor(p)} alt="" loading="lazy" />
+                    <img src={images[i + 1]} alt="" loading="lazy" />
                   </div>
                   <div>
                     <h3>{p.title}</h3>

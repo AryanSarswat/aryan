@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import type { Experience } from "../../data/experiences";
+import { yearLabel, type Experience } from "../../data/experiences";
 import { useInView } from "../../hooks/useInView";
 import RecordSpan from "./RecordSpan";
 import { part, plural } from "../../lib/agentBuild";
@@ -53,7 +53,7 @@ export default function CareerFlight({ items }: { items: Experience[] }) {
             {...part("builder", "box", `added ${exp.title}, ${exp.company}`)}
             data-src="src/data/experiences.ts"
           >
-            <span className="record__year">{exp.year}</span>
+            <span className="record__year">{yearLabel(exp)}</span>
             <h3>{exp.title}</h3>
             <p className="record__company">{exp.company}</p>
             <p className="record__desc">{exp.description}</p>

@@ -7,7 +7,7 @@ import { useBuilt } from "./useBuilt";
 
 const R = 3.2; // cylinder radius
 const H = 1.9; // panel height
-const ARC = 0.9; // panel width in radians
+const ARC = 0.9; // widest panel, in radians
 const TAU = Math.PI * 2;
 
 const vertexShader = /* glsl */ `
@@ -51,6 +51,7 @@ interface RingProps {
 function Ring({ images, initial, gotoRef, onFront, onPick }: RingProps) {
   const n = images.length;
   const step = TAU / n;
+  const arc = Math.min(ARC, step * 0.86); // past 6 panels they narrow so neighbours never overlap
   const textures = useTexture(images);
   const paper = useCssColor("--color-paper");
   const canvas = useThree((st) => st.gl.domElement);
@@ -66,13 +67,13 @@ function Ring({ images, initial, gotoRef, onFront, onPick }: RingProps) {
     shown: initial,
   });
 
-  const geometry = useMemo(() => new THREE.CylinderGeometry(R, R, H, 48, 1, true, -ARC / 2, ARC), []);
+  const geometry = useMemo(() => new THREE.CylinderGeometry(R, R, H, 48, 1, true, -arc / 2, arc), [arc]);
   const materials = useMemo(
     () =>
       textures.map((map) => {
         map.colorSpace = THREE.SRGBColorSpace;
         const img = map.image as HTMLImageElement;
-        const plane = (ARC * R) / H;
+        const plane = (arc * R) / H;
         const image = img.width / img.height;
         // "cover" fit: crop whichever side of the image overflows the panel
         const cover = image > plane ? new THREE.Vector2(plane / image, 1) : new THREE.Vector2(1, image / plane);
@@ -88,7 +89,7 @@ function Ring({ images, initial, gotoRef, onFront, onPick }: RingProps) {
           },
         });
       }),
-    [textures]
+    [textures, arc]
   );
   useEffect(() => materials.forEach((m) => m.uniforms.uPaper.value.set(paper)), [materials, paper]);
   useEffect(() => () => {
