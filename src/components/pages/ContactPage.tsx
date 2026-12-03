@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <section id="contact" className="page-section" data-src="src/components/pages/ContactPage.tsx">
       <header className="container page-head">
-        <Sig by={[["writer", "heading and closing"], ["builder", "links"]]} />
+        <Sig by={[["writer", "heading"], ["builder", "links"]]} />
         <h2 {...part("writer", "write")}>Contact</h2>
         <p className="lead" {...part("writer", "write", "wrote Contact")}>
           Email me about ML research, agentic systems, or what to read next.
@@ -56,10 +56,6 @@ export default function ContactPage() {
             </a>
           ))}
         </div>
-
-        <p className="closing" {...part("writer", "write")}>
-          Outside work I climb, lift, read sci-fi, and play too much chess.
-        </p>
       </div>
     </section>
   );

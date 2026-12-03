@@ -31,14 +31,13 @@ export default function CareerPage() {
 
       <div className="container page-body">
         <div className="record__top" {...part("planner", "box", `set the axis, ${spanRange}`)} data-src="src/data/experiences.ts">
-          <h3 className="record__head">Record</h3>
-          <span className="num">{spanRange}</span>
+          <span className="num">Bars share one axis, {spanRange}.</span>
         </div>
         {rich ? (
           <CareerFlight items={oldestFirst} />
         ) : (
           <div className="record">
-            {sorted.map((exp) => (
+            {oldestFirst.map((exp) => (
               <article
                 key={`${exp.company}-${exp.title}`}
                 className={`record__row${exp.isCurrent ? " record__row--current" : ""}`}

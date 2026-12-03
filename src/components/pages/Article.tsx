@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { musings } from "../../hooks/useMusings";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -24,6 +24,18 @@ export default function Article({ slug }: ArticleProps) {
   const next = musings[idx + 1] || musings[0];
 
   const [progress, setProgress] = useState(0);
+  const articleRef = useRef<HTMLElement>(null);
+
+  // A new route keeps neither the tab title nor focus on its own, so set both for the essay.
+  useEffect(() => {
+    if (!post) return;
+    const prev = document.title;
+    document.title = `${post.title} | Aryan Sarswat`;
+    articleRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.title = prev;
+    };
+  }, [post]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -60,7 +72,7 @@ export default function Article({ slug }: ArticleProps) {
         style={{ transform: `scaleX(${progress})` }}
       />
 
-      <article className="article" data-src={`src/content/musings/${slug}/index.md`}>
+      <article className="article" ref={articleRef} tabIndex={-1} data-src={`src/content/musings/${slug}/index.md`}>
         <div className="container">
           <div className="article__inner">
             <a className="back-link" href="#/writing">

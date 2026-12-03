@@ -47,7 +47,7 @@ export default function AboutPage() {
               a notebook and making it work for people who will never read the paper.
             </p>
             <p {...part("writer", "write", "wrote the bio, 3 paragraphs")}>
-              Outside of work I lift, read sci-fi, and play too much chess. This site is partly
+              Outside of work I climb, lift, read sci-fi, and play too much chess. This site is partly
               portfolio, partly notebook.
             </p>
           </div>

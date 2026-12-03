@@ -23,9 +23,6 @@ export default function SkillsPage() {
       </header>
 
       <div className="container page-body">
-        <div className="section-head">
-          <h3 {...part("writer", "write")}>Toolkit</h3>
-        </div>
         {grouped.map(([cat, items], i) => (
           <section
             className="skill-group"

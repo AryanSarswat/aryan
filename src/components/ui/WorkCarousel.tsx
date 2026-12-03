@@ -68,6 +68,7 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
           <h3>
             <a href={p.link} target="_blank" rel="noopener noreferrer">
               {p.title}
+              <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </h3>
           <p className="work-lead__desc">{p.description}</p>

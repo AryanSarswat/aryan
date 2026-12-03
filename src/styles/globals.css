@@ -265,34 +265,6 @@ time,
   padding-block: var(--section-gap-s);
 }
 
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  margin-bottom: var(--space-2xl);
-  padding-bottom: var(--space-sm);
-  border-bottom: var(--rule-bar) solid var(--color-rule-2);
-}
-.section-head :is(h2, h3) {
-  font-size: var(--text-section);
-}
-.section-head__link {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-  text-decoration: none;
-  padding-block: var(--space-2xs);
-  white-space: nowrap;
-}
-.section-head__link:hover {
-  color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-underline-offset: 0.16em;
-}
-
 /* ── Controls ─────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
@@ -745,7 +717,11 @@ time,
   color: var(--color-ink);
 }
 .carousel__bar h3 a {
-  text-decoration: none;
+  /* underlined at rest so the title reads as a link out */
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
 }
 .carousel__bar h3 a:hover {
   text-decoration: underline;
@@ -798,10 +774,6 @@ time,
 .record__row--current .record__year {
   color: var(--color-ink);
 }
-.record__head {
-  font-size: var(--text-section);
-  margin-bottom: var(--space-xl);
-}
 .record h3 {
   font-size: var(--text-title);
   color: var(--color-ink);
@@ -842,9 +814,6 @@ time,
   align-items: baseline;
   gap: var(--space-lg);
   margin-bottom: var(--space-xl);
-}
-.record__top .record__head {
-  margin-bottom: 0;
 }
 .record__top .num {
   font-size: var(--text-sm);
@@ -982,12 +951,6 @@ time,
   text-decoration-thickness: 2px;
   text-underline-offset: 0.12em;
 }
-.closing {
-  margin-top: var(--space-3xl);
-  max-width: 48ch;
-  font-size: var(--text-lead);
-  color: var(--color-muted);
-}
 @media (max-width: 40rem) {
   .contact-row {
     grid-template-columns: minmax(0, 1fr);
@@ -1030,6 +993,9 @@ time,
 }
 .article {
   padding-block: var(--space-3xl) var(--space-4xl);
+}
+.article:focus {
+  outline: none; /* focused by script on arrival, not a control */
 }
 .article__inner {
   max-width: 44rem;
