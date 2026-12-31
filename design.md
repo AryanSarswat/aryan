@@ -24,17 +24,20 @@ Agent colours: planner = accent, builder = ink, writer violet, tester green (per
 
 ## Controls
 - Primary: accent fill, accent-ink text, 48px height; secondary: ink outline, same size
+- Response: anything pressable reacts within 220ms. Buttons light up and grow 4% on hover and shrink 3% when pressed; list rows fill edge to edge and nudge their title 6px. Hover styles apply only to pointers that hover, and reduced motion keeps the colour and drops the movement.
+- On/off settings use `Switch` (sliding knob, `role="switch"`, applies at once), the one fully round control.
 - Links: body face, accent underline on hover, never an arrow suffix
 
 ## Motion
-- The set pieces: the agents' build, the Career flythrough (scroll-driven, 3D), the Work ring (drag, inertia, snap). Everything else is still.
+- The set pieces: the agents' build, the Career flythrough (scroll-driven, 3D, filling the window behind the text), the Work ring (drag, inertia, snap). Everything else moves only in response to the reader.
 - The build is on demand: each `[data-build]` part joins its agent's queue as it scrolls in (`src/lib/agentBuild.ts`). Writer types text, builder boxes blocks in and places 3D pieces (`data-built`), planner logs the plan, tester measures contrast and control names live, then reveals the section's signature.
 - Once per page per session; reduced motion, Skip and repeat visits build instantly but still fill the log.
-- The build should be seen: cursors travel 450ms and text writes for up to 1s. A part in view never waits hidden longer than 1.8s.
+- The build should be seen: cursors travel 450ms and text writes for up to 1s. A part in view waits at most 1.8s for its agent, then simply appears; it never plays twice.
+- The flythrough is a place, not a backdrop: aurora over a grid valley, dust that streaks with scroll speed, and one lit trail joining the plates. Plates glow blue for work and amber for school, and dissolve before the camera passes them, the stage dims behind the text, and the camera leans slightly with the mouse.
 - 3D runs only at 60rem+ with motion allowed and WebGL2, and loads a screen before it is needed; otherwise the HTML lists show.
 
 ## Page rules
-- The hero carries the role, three results and the résumé, and leaves the next heading in view. A hairline frame holds it, split into cells: role and time, headline, one cell per result.
+- The hero carries the role, one sentence and three buttons, and is only as tall as they need, so Career starts on the first screen. No figures here; they live in Career and Work. A hairline frame holds it: role and time above, headline below.
 - Career reads newest first. The Work ring always lists every project by name below it.
 - Pointer targets are at least 24px, 44px for standalone controls on phones.
 - One container (`--container`, `--gutter`), one rule weight per seam, no cards, no shadows.

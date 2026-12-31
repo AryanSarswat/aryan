@@ -55,6 +55,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   const scopes = new Map<Element, { left: number; planned: boolean }>();
   const parts = new Map<HTMLElement, Element>(); // tracked part -> its section, kept so a detached part can still find it
   const waiting = new Set<HTMLElement>();
+  const claimed = new WeakSet<HTMLElement>(); // an agent is on its way, so patience no longer applies
   const anims = new Set<Animation>();
 
   // Hide first: getAnimations() flushes styles, and parts styled visible would fade out instead of starting hidden.
@@ -198,8 +199,10 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
     const who = el.dataset.agent as Agent;
     // A part already shown (focused, or kept waiting past PATIENCE) is only logged, not animated again.
     if (!el.dataset.state) {
+      claimed.add(el);
       await go(who, el);
-      await reveal(who, el);
+      // Focus may have shown it while the cursor travelled; replaying it would make it flash.
+      if (!el.dataset.state) await reveal(who, el);
     }
     el.dataset.state = "done";
     if (el.dataset.log) await log(who, el.dataset.log);
@@ -218,7 +221,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
 
   const enqueue = (el: HTMLElement) => {
     const scope = parts.get(el)!;
-    if (!fast) setTimeout(() => show(el), PATIENCE);
+    if (!fast) setTimeout(() => claimed.has(el) || show(el), PATIENCE);
     const s = scopes.get(scope)!;
     if (!s.planned) {
       s.planned = true;

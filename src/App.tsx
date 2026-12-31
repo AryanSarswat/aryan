@@ -11,6 +11,7 @@ import CareerPage from "./components/pages/CareerPage";
 import SkillsPage from "./components/pages/SkillsPage";
 import ContactPage from "./components/pages/ContactPage";
 import AgentBuild from "./components/ui/AgentBuild";
+import Switch from "./components/ui/Switch";
 
 interface Tweaks {
   theme: "light" | "dark";
@@ -111,12 +112,7 @@ export default function App() {
         <div className="container dock__inner">
           <Nav route={route} />
           <AgentBuild page={route.type === "article" ? `essay/${route.slug}` : "home"} />
-          <button type="button" className="dock__theme" aria-label={`Switch to ${nextTheme} theme`} onClick={switchTheme}>
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
-            </svg>
-          </button>
+          <Switch label="Dark mode" checked={tweaks.theme === "dark"} onChange={switchTheme} dayNight />
         </div>
       </div>
       <main id="main" tabIndex={-1}>
@@ -156,33 +152,22 @@ function TweaksPanel({
       </div>
 
       <div className="tweaks__field">
-        <span className="tweaks__label">Theme</span>
-        <div className="tweaks__row">
-          {(["light", "dark"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => updateTweak("theme", t)}
-              aria-pressed={tweaks.theme === t}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <span className="tweaks__label">Dark mode</span>
+        <Switch
+          label="Dark mode"
+          checked={tweaks.theme === "dark"}
+          onChange={(on) => updateTweak("theme", on ? "dark" : "light")}
+          dayNight
+        />
       </div>
 
       <div className="tweaks__field">
-        <span className="tweaks__label">Density</span>
-        <div className="tweaks__row">
-          {(["compact", "spacious"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => updateTweak("density", t)}
-              aria-pressed={tweaks.density === t}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <span className="tweaks__label">Compact spacing</span>
+        <Switch
+          label="Compact spacing"
+          checked={tweaks.density === "compact"}
+          onChange={(on) => updateTweak("density", on ? "compact" : "spacious")}
+        />
       </div>
     </aside>
   );
