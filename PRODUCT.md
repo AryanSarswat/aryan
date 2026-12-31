@@ -12,11 +12,11 @@ Hiring managers, recruiters, and ML/AI practitioners evaluating Aryan Sarswat fo
 
 ## Product Purpose
 
-A personal portfolio and notebook for Aryan Sarswat, Machine Learning Scientist II at Expedia Group. It exists to turn a skim into an interview or a conversation: real projects, real writing, and a direct way to get in touch. Success is a recruiter remembering the work and sending a message.
+A personal portfolio and notebook for Aryan Sarswat, Applied Scientist III at Expedia Group. It exists to turn a skim into an interview or a conversation: real projects, real writing, and a direct way to get in touch. Success is a recruiter remembering the work and sending a message.
 
 ## Positioning
 
-An ML scientist who ships agentic systems in production and writes about their security. The work spans LLM evaluation, MCP integrations, robotics, and applied research, and the essays show the reasoning behind it. Most portfolios claim impact; this one shows artifacts and thinking.
+An applied scientist who ships agentic systems in production and writes about their security. The work spans LLM evaluation, MCP integrations, robotics, and applied research, and the essays show the reasoning behind it. Most portfolios claim impact; this one shows artifacts and thinking.
 
 ## Operating Context
 
@@ -32,7 +32,7 @@ Name: Aryan Sarswat. Voice: professional and plain on portfolio pages, lowercase
 
 ## Evidence on Hand
 
-`src/data/projects.ts` (six projects with links and images), `src/data/experiences.ts` (education and roles), `src/data/techStack.ts`, `src/content/musings/jailbreaking-llms-with-mcp-servers/index.md`, `public/photo.jpg`, and project images under `public/`. A current site exists and is the incumbent reference.
+`src/data/projects.ts` (seven projects with images, most with links), `src/data/experiences.ts` (education and roles), `src/data/techStack.ts`, `src/content/musings/jailbreaking-llms-with-mcp-servers/index.md`, `public/photo.jpg`, and project images under `public/`. A current site exists and is the incumbent reference.
 
 ## Product Principles
 

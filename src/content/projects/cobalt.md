@@ -7,4 +7,4 @@ image: cobalt/cobalt-still.jpg
 link: https://cobalt-teleop.github.io/
 ---
 
-My master’s thesis: a teleoperation platform for robot learning at scale, built on vectorized environments and load-balanced infrastructure.
+My master’s thesis: a teleoperation platform for robot learning at scale, in simulation and on physical robots, built on vectorized environments and load-balanced infrastructure.

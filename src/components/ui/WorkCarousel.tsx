@@ -66,10 +66,14 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
             {pad(index + 1)} / {pad(n)}
           </p>
           <h3>
-            <a href={p.link} target="_blank" rel="noopener noreferrer">
-              {p.title}
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            {p.link ? (
+              <a href={p.link} target="_blank" rel="noopener noreferrer">
+                {p.title}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              p.title
+            )}
           </h3>
           <p className="work-lead__desc">{p.description}</p>
           <p className="work-stack">

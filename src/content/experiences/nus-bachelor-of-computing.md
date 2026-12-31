@@ -7,4 +7,4 @@ start: 2019
 end: 2023
 ---
 
-Distinction in AI and the University Scholar Programme (top 1%).
+Distinction in AI and the University Scholars Programme (top 1%).

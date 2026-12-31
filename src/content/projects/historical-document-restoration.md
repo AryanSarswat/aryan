@@ -1,6 +1,6 @@
 ---
 title: Historical Document Restoration
-order: 6
+order: 7
 category: Computer Vision
 techStack: [Python, GANs, Pix2Pix, TrOCR]
 image: historical_document_restoration/results_screenshot.png

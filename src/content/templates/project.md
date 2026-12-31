@@ -2,7 +2,7 @@
 # Copy to src/content/projects/<slug>.md. The file name is the project's id.
 title: Project name
 # Lower comes first, and the first project leads the Work list. Leave it out to go last.
-order: 7
+order: 8
 category: Computer Vision
 techStack: [Python, PyTorch]
 # A still image under public/: public/my_project/cover.jpg is written my_project/cover.jpg. No GIFs.

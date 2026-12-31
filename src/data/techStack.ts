@@ -11,6 +11,7 @@ export const techStack: TechItem[] = [
   { name: "TypeScript", category: "language" },
   { name: "JavaScript", category: "language" },
   { name: "SQL", category: "language" },
+  { name: "Swift", category: "language" },
   { name: "Bash", category: "language" },
   { name: "LaTeX", category: "language" },
 
@@ -30,6 +31,12 @@ export const techStack: TechItem[] = [
   { name: "Weights & Biases", category: "ml" },
   { name: "MLflow", category: "ml" },
   { name: "Stable Diffusion", category: "ml" },
+  { name: "CatBoost", category: "ml" },
+  { name: "XGBoost", category: "ml" },
+  { name: "LangSmith", category: "ml" },
+  { name: "Langfuse", category: "ml" },
+  { name: "LiteLLM", category: "ml" },
+  { name: "MCP", category: "ml" },
 
   // Web Development
   { name: "React", category: "web" },
@@ -41,6 +48,11 @@ export const techStack: TechItem[] = [
 
   // Tools & Infrastructure
   { name: "Docker", category: "tools" },
+  { name: "Kubernetes", category: "tools" },
+  { name: "Databricks", category: "tools" },
+  { name: "Flyte", category: "tools" },
+  { name: "ROS2", category: "tools" },
+  { name: "Playwright", category: "tools" },
   { name: "Git", category: "tools" },
   { name: "GitHub", category: "tools" },
   { name: "AWS", category: "tools" },

@@ -21,6 +21,6 @@ describe("project files", () => {
   });
 
   it("go last when they leave out order, so a new file never jumps the lead project", () => {
-    expect(toProject(template.replace("order: 7\n", ""), "x.md").order).toBe(Infinity);
+    expect(toProject(template.replace("order: 8\n", ""), "x.md").order).toBe(Infinity);
   });
 });

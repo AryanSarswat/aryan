@@ -7,7 +7,7 @@ const facts = [
   { label: "Based in", value: "Seattle", sub: "WA, USA" },
   { label: "Previous", value: "Atlanta", sub: "GA, USA" },
   { label: "Originally from", value: "Singapore", sub: "and India" },
-  { label: "Role", value: "ML Scientist", sub: "Expedia Group" },
+  { label: "Role", value: "Applied Scientist", sub: "Expedia Group" },
   { label: "Reading", value: "Children of Time", sub: "Sci-Fi" },
 ];
 
@@ -38,9 +38,9 @@ export default function AboutPage() {
 
           <div className="bio">
             <p {...part("writer", "write")}>
-              I’m a <strong>Machine Learning Scientist II</strong> at Expedia Group. I build
-              LLM evaluation frameworks and agentic prompt engineering platforms, and I lead
-              our ChatGPT MCP server integrations.
+              I’m a <strong>Applied Scientist III</strong> at Expedia Group. I work on
+              evaluation, personalization, and long-term memory for travel agents. In 2026 I spoke
+              at EGIC about testing agents with simulated travellers.
             </p>
             <p {...part("writer", "write")}>
               I care about the gap between research and product: taking an idea that works in
