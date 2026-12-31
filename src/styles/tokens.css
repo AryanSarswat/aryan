@@ -72,7 +72,7 @@
   --display-weight: 600;
   --measure: 65ch;
   --dock-h: 52px;
-  --hero-min: calc(100dvh - var(--dock-h));
+  --hero-min: calc(100dvh - var(--dock-h) - 180px); /* the next heading shows below the hero, so the page never looks finished */
 }
 .theme-light {
   color-scheme: light;

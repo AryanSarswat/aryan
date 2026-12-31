@@ -5,7 +5,8 @@ import { useRich3D } from "../../hooks/useRich3D";
 import { part } from "../../lib/agentBuild";
 import Sig from "../ui/Sig";
 
-const oldestFirst = [...experiences].sort(byEndYear);
+// newest first, the order a recruiter reads a resume in
+const newestFirst = [...experiences].sort((a, b) => byEndYear(b, a));
 
 export default function CareerPage() {
   const rich = useRich3D();
@@ -15,7 +16,7 @@ export default function CareerPage() {
       <header className="container page-head">
         <Sig by={[["writer", "heading"], ["planner", "axis"], ["builder", "record and flythrough"]]} />
         <h2 {...part("writer", "write")}>Career</h2>
-        <p className="lead" {...part("writer", "write", "wrote Career")}>Roles, schools, and research since 2019.</p>
+        <p className="lead" {...part("writer", "write", "wrote Career")}>Roles, schools, and research since 2019, newest first.</p>
       </header>
 
       <div className="container page-body">
@@ -23,10 +24,10 @@ export default function CareerPage() {
           <span className="num">Bars share one axis, {spanRange}.</span>
         </div>
         {rich ? (
-          <CareerFlight items={oldestFirst} />
+          <CareerFlight items={newestFirst} />
         ) : (
           <div className="record">
-            {oldestFirst.map((exp) => (
+            {newestFirst.map((exp) => (
               <article
                 key={exp.slug}
                 className={`record__row${isCurrent(exp) ? " record__row--current" : ""}`}

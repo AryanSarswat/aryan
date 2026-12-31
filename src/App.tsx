@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { useHashRoute, parseRoute } from "./hooks/useHashRoute";
 import Nav from "./components/layout/Nav";
 import PageFooterNav from "./components/layout/PageFooterNav";
@@ -17,21 +17,32 @@ interface Tweaks {
   density: "compact" | "spacious";
 }
 
-const TWEAK_DEFAULTS: Tweaks = {
-  theme: "dark",
-  density: "spacious",
-};
+const THEME_KEY = "theme";
+const PAPER = { dark: "#0f131a", light: "#f4f6f9" }; // --color-paper in tokens.css
+
+/** Night unless the reader picked day on an earlier visit. */
+function initialTweaks(): Tweaks {
+  let theme: Tweaks["theme"] = "dark";
+  try {
+    if (localStorage.getItem(THEME_KEY) === "light") theme = "light";
+  } catch {
+    // storage blocked: the choice lasts for this visit only
+  }
+  return { theme, density: "spacious" };
+}
 
 export default function App() {
-  const [tweaks, setTweaks] = useState<Tweaks>(TWEAK_DEFAULTS);
+  const [tweaks, setTweaks] = useState<Tweaks>(initialTweaks);
   const hash = useHashRoute();
   const route = parseRoute(hash);
 
-  useEffect(() => {
+  // Layout effect so a remembered day theme never flashes night first.
+  useLayoutEffect(() => {
     const classes: string[] = [];
     if (tweaks.theme === "light") classes.push("theme-light");
     if (tweaks.density === "compact") classes.push("density-compact");
     document.body.className = classes.join(" ");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PAPER[tweaks.theme]);
   }, [tweaks]);
 
   // One scrolling page: a section route like #/work scrolls to its section; essays open at the top.
@@ -56,6 +67,15 @@ export default function App() {
 
   const updateTweak = <K extends keyof Tweaks>(key: K, value: Tweaks[K]) => {
     setTweaks((prev) => ({ ...prev, [key]: value }));
+  };
+  const nextTheme = tweaks.theme === "dark" ? "light" : "dark";
+  const switchTheme = () => {
+    updateTweak("theme", nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // storage blocked: the choice lasts for this visit only
+    }
   };
 
   const page: ReactNode =
@@ -91,6 +111,12 @@ export default function App() {
         <div className="container dock__inner">
           <Nav route={route} />
           <AgentBuild page={route.type === "article" ? `essay/${route.slug}` : "home"} />
+          <button type="button" className="dock__theme" aria-label={`Switch to ${nextTheme} theme`} onClick={switchTheme}>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
       </div>
       <main id="main" tabIndex={-1}>

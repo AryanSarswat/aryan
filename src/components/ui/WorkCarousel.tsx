@@ -81,26 +81,29 @@ export default function WorkCarousel({ projects, images }: { projects: Project[]
           </p>
         </div>
 
-        <div className="carousel__controls" {...part("builder", "box", `wired Previous, Next and ${plural(n, "dot")}`)}>
+        <div className="carousel__controls" {...part("builder", "box", `wired Previous and Next`)}>
           <button className="btn" onClick={() => go(index - 1)}>
             Previous
           </button>
-          {projects.map((q, i) => (
-            <button
-              key={q.slug}
-              className="carousel__dot num"
-              aria-label={q.title}
-              aria-current={i === index}
-              onClick={() => go(i)}
-            >
-              {pad(i + 1)}
-            </button>
-          ))}
           <button className="btn" onClick={() => go(index + 1)}>
             Next
           </button>
         </div>
       </div>
+
+      {/* Every project by name, so none stays hidden behind the turn of the ring. */}
+      <ul className="carousel__index" {...part("builder", "box", `named ${plural(n, "project")}`)}>
+        {projects.map((q, i) => (
+          <li key={q.slug}>
+            <button aria-current={i === index} onClick={() => go(i)}>
+              <span className="num" aria-hidden="true">
+                {pad(i + 1)}
+              </span>
+              {q.title}
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
