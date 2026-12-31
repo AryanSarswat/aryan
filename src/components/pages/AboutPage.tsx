@@ -38,7 +38,7 @@ export default function AboutPage() {
 
           <div className="bio">
             <p {...part("writer", "write")}>
-              I’m a <strong>Applied Scientist III</strong> at Expedia Group. I work on
+              I’m an <strong>Applied Scientist III</strong> at Expedia Group. I work on
               evaluation, personalization, and long-term memory for travel agents. In 2026 I spoke
               at EGIC about testing agents with simulated travellers.
             </p>
