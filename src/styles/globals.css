@@ -323,22 +323,36 @@ time,
 .hero {
   min-height: var(--hero-min);
   display: flex;
-  align-items: center;
-  padding-block: var(--space-2xl) var(--space-sm);
+  align-items: stretch;
+  padding-block: var(--space-lg) var(--space-sm);
 }
 .hero__inner {
   display: flex;
   flex-direction: column;
-  gap: clamp(var(--space-lg), 4vh, var(--space-xl));
   width: 100%;
+}
+.hero__frame {
+  --hero-pad: var(--space-xl);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+.hero__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(var(--space-lg), 4vh, var(--space-xl));
+  padding: var(--space-xl) var(--hero-pad);
 }
 .hero__meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-lg);
-  padding-top: var(--space-sm);
-  border-top: var(--rule-bar) solid var(--color-rule-2);
+  padding: var(--space-sm) var(--hero-pad);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -348,7 +362,7 @@ time,
 }
 .hero h1 {
   max-width: none;
-  font-size: clamp(2.75rem, 9.5vw, 9rem);
+  font-size: clamp(2.5rem, 9.5vw, 9rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
   color: var(--color-ink);
@@ -364,7 +378,13 @@ time,
 .hero__proof {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-lg) var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+.hero__proof li {
+  padding: var(--space-lg) var(--hero-pad);
+}
+.hero__proof li + li {
+  border-left: var(--rule-hair) solid var(--color-rule-2);
 }
 .hero__proof strong {
   display: block;
@@ -390,7 +410,16 @@ time,
 @media (max-width: 40rem) {
   .hero__proof {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
+  }
+  .hero__proof li {
+    padding-block: var(--space-md);
+  }
+  .hero__proof li + li {
+    border-left: 0;
+    border-top: var(--rule-hair) solid var(--color-rule-2);
+  }
+  .hero__frame {
+    --hero-pad: var(--space-md);
   }
   .hero__meta {
     flex-direction: column;
@@ -1376,7 +1405,7 @@ body {
   align-items: flex-start;
   pointer-events: none;
   opacity: 0;
-  transition: transform 220ms var(--ease-out), opacity var(--dur-short);
+  transition: transform 450ms var(--ease-out), opacity var(--dur-short);
 }
 .agent-cursor[data-busy] {
   opacity: 1;

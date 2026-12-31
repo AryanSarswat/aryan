@@ -41,6 +41,7 @@ export default function AgentBuild({ page }: { page: string }) {
       run.current?.stop();
       setLines([]);
       setCount({ done: 0, total: 0 });
+      setBlame(null); // its position belongs to the page being left
       if (animate) markSeen(page);
       run.current = runBuild(document.getElementById("main")!, animate, {
         cursor: (who) => cursors.current[who],

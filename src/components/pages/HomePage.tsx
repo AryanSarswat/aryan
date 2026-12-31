@@ -36,39 +36,43 @@ export default function HomePage() {
     <section id="top" className="hero" data-src={HOME}>
       <div className="container hero__inner">
         <Sig by={[["writer", "headline and lead"], ["builder", "buttons and results"], ["planner", "role"]]} />
-        <h1 {...part("writer", "write", "wrote the headline")}>
-          Aryan Sarswat
-        </h1>
-        <p className="lead" {...part("writer", "write", "wrote the lead in the PRODUCT.md voice")}>
-          I’m an applied scientist at Expedia Group. I build, evaluate, and personalize LLM agents for travel.
-        </p>
-        <div className="hero__actions" {...part("builder", "box", "built 3 buttons")}>
-          <a className="btn btn--primary" href="#/contact">
-            Contact me
-          </a>
-          <a className="btn" href="#/work">
-            See the work
-          </a>
-          <a className="btn" href={`${base}resume.pdf`} target="_blank" rel="noopener noreferrer">
-            Résumé
-            <span className="visually-hidden"> (PDF, opens in a new tab)</span>
-          </a>
-        </div>
-        <ul className="hero__proof" {...part("builder", "box", `listed ${plural(proof.length, "result")}`)}>
-          {proof.map((p) => (
-            <li key={p.figure}>
-              <strong>{p.figure}</strong>
-              <span>{p.text}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="hero__meta">
-          {role && (
-            <span {...part("planner", "box", `set the role from ${role.slug}.md`)} data-src={`src/content/experiences/${role.slug}.md`}>
-              {role.title}, {role.company}
-            </span>
-          )}
-          <span className="num">Seattle, {time}</span>
+        <div className="hero__frame">
+          <div className="hero__meta">
+            {role && (
+              <span {...part("planner", "box", `set the role from ${role.slug}.md`)} data-src={`src/content/experiences/${role.slug}.md`}>
+                {role.title}, {role.company}
+              </span>
+            )}
+            <span className="num">Seattle, {time}</span>
+          </div>
+          <div className="hero__main">
+            <h1 {...part("writer", "write", "wrote the headline")}>
+              Aryan Sarswat
+            </h1>
+            <p className="lead" {...part("writer", "write", "wrote the lead in the PRODUCT.md voice")}>
+              I’m an applied scientist at Expedia Group. I build, evaluate, and personalize LLM agents for travel.
+            </p>
+            <div className="hero__actions" {...part("builder", "box", "built 3 buttons")}>
+              <a className="btn btn--primary" href="#/contact">
+                Contact me
+              </a>
+              <a className="btn" href="#/work">
+                See the work
+              </a>
+              <a className="btn" href={`${base}resume.pdf`} target="_blank" rel="noopener noreferrer">
+                Résumé
+                <span className="visually-hidden"> (PDF, opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+          <ul className="hero__proof" {...part("builder", "box", `listed ${plural(proof.length, "result")}`)}>
+            {proof.map((p) => (
+              <li key={p.figure}>
+                <strong>{p.figure}</strong>
+                <span>{p.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

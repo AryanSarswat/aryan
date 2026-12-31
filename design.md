@@ -30,11 +30,11 @@ Agent colours: planner = accent, builder = ink, writer violet, tester green (per
 - The set pieces: the agents' build, the Career flythrough (scroll-driven, 3D), the Work ring (drag, inertia, snap). Everything else is still.
 - The build is on demand: each `[data-build]` part joins its agent's queue as it scrolls in (`src/lib/agentBuild.ts`). Writer types text, builder boxes blocks in and places 3D pieces (`data-built`), planner logs the plan, tester measures contrast and control names live, then reveals the section's signature.
 - Once per page per session; reduced motion, Skip and repeat visits build instantly but still fill the log.
-- Reveals finish within 400ms and a part in view never stays hidden longer than that, so text is there when a skimming reader arrives.
+- The build should be seen: cursors travel 450ms and text writes for up to 1s. A part in view never waits hidden longer than 1.8s.
 - 3D runs only at 60rem+ with motion allowed and WebGL2, and loads a screen before it is needed; otherwise the HTML lists show.
 
 ## Page rules
-- The hero carries the role, three results and the résumé, and leaves the next heading in view.
+- The hero carries the role, three results and the résumé, and leaves the next heading in view. A hairline frame holds it, split into cells: role and time, headline, one cell per result.
 - Career reads newest first. The Work ring always lists every project by name below it.
 - Pointer targets are at least 24px, 44px for standalone controls on phones.
 - One container (`--container`, `--gutter`), one rule weight per seam, no cards, no shadows.

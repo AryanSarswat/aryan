@@ -25,7 +25,7 @@ export default function AboutPage() {
           <figure className="portrait" {...part("builder", "box", "hung the portrait")}>
             <img
               src={`${base}photo.jpg`}
-              alt="Aryan Sarswat"
+              alt="Aryan Sarswat smiling behind a small action camera at sunset"
               width={880}
               height={1100}
               loading="eager"
@@ -47,8 +47,8 @@ export default function AboutPage() {
               a notebook and making it work for people who will never read the paper.
             </p>
             <p {...part("writer", "write", "wrote the bio, 3 paragraphs")}>
-              Outside of work I climb, lift, read sci-fi, and play too much chess. This site is partly
-              portfolio, partly notebook.
+              Outside of work I run marathons and am working towards an Ironman. I also lift, read
+              sci-fi, and play too much chess. This site is partly portfolio, partly notebook.
             </p>
           </div>
         </div>

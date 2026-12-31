@@ -26,7 +26,7 @@ interface Hooks {
 
 const CANCELLED = new Error("build cancelled");
 const SHOWN = "inset(-8px -8px -8px -8px)";
-const PATIENCE = 400; // ms a part may sit in view unbuilt before it simply appears
+const PATIENCE = 1800; // ms a part may sit in view unbuilt before it simply appears
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const onScreen = (el: Element) => {
   const r = el.getBoundingClientRect();
@@ -75,7 +75,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   const log = async (who: Agent, text: string) => {
     check();
     hooks.line({ who, text });
-    await wait(60);
+    await wait(180);
   };
 
   const push = (who: Agent, task: () => Promise<void>) => {
@@ -98,7 +98,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   };
 
   // at: where on the element's visible box the cursor lands, as fractions; default is near the start of the text.
-  const go = async (who: Agent, el: HTMLElement, at?: [number, number], ms = 220) => {
+  const go = async (who: Agent, el: HTMLElement, at?: [number, number], ms = 450) => {
     const c = hooks.cursor(who);
     if (fast || !c || !onScreen(el)) return;
     if (c.dataset.busy === undefined) {
@@ -141,14 +141,14 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
       const n = Number(el.dataset.parts) || 0;
       el.dataset.built = "0";
       for (let k = 1; k <= n; k++) {
-        await go(who, el, [(k - 0.5) / n, 0.5], 90);
+        await go(who, el, [(k - 0.5) / n, 0.5], 180);
         el.dataset.built = String(k);
       }
       return;
     }
     if (el.dataset.build === "box") {
       await animateIn(el, [{ clipPath: "inset(-8px 100% -8px -8px)" }, { clipPath: SHOWN }], {
-        duration: 320,
+        duration: 550,
         easing: "cubic-bezier(0.16, 1, 0.3, 1)",
       });
       return;
@@ -159,7 +159,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
     const range = document.createRange();
     range.selectNodeContents(el);
     const textRight = Math.min(r.right, range.getBoundingClientRect().right);
-    const ms = Math.min(400, 160 + (el.textContent ?? "").length * (rows > 1 ? 2 : 6));
+    const ms = Math.min(1000, 280 + (el.textContent ?? "").length * (rows > 1 ? 3 : 10));
     if (c) {
       c.style.transition = `transform ${ms}ms linear`;
       if (rows > 1) place(c, r.left + scrollX, r.bottom + scrollY - 16);
@@ -305,6 +305,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
         if (!c) return;
         delete c.dataset.busy;
         c.style.transition = "";
+        c.style.transform = ""; // a cursor left far down a long page would stretch a shorter one
       });
     },
   };
