@@ -7,7 +7,7 @@ const facts = [
   { label: "Based in", value: "Seattle", sub: "WA, USA" },
   { label: "Previous", value: "Atlanta", sub: "GA, USA" },
   { label: "Originally from", value: "Singapore", sub: "and India" },
-  { label: "Role", value: "ML Scientist", sub: "Expedia Group" },
+  { label: "Role", value: "Applied Scientist", sub: "Expedia Group" },
   { label: "Reading", value: "Children of Time", sub: "Sci-Fi" },
 ];
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
           <figure className="portrait" {...part("builder", "box", "hung the portrait")}>
             <img
               src={`${base}photo.jpg`}
-              alt="Aryan Sarswat"
+              alt="Aryan Sarswat smiling behind a small action camera at sunset"
               width={880}
               height={1100}
               loading="eager"
@@ -38,17 +38,17 @@ export default function AboutPage() {
 
           <div className="bio">
             <p {...part("writer", "write")}>
-              I’m a <strong>Machine Learning Scientist II</strong> at Expedia Group. I build
-              LLM evaluation frameworks and agentic prompt engineering platforms, and I lead
-              our ChatGPT MCP server integrations.
+              I’m an <strong>Applied Scientist III</strong> at Expedia Group. I work on
+              evaluation, personalization, and long-term memory for travel agents. In 2026 I spoke
+              at EGIC about testing agents with simulated travellers.
             </p>
             <p {...part("writer", "write")}>
               I care about the gap between research and product: taking an idea that works in
               a notebook and making it work for people who will never read the paper.
             </p>
             <p {...part("writer", "write", "wrote the bio, 3 paragraphs")}>
-              Outside of work I climb, lift, read sci-fi, and play too much chess. This site is partly
-              portfolio, partly notebook.
+              Outside of work I run marathons and am working towards an Ironman. I also lift, read
+              sci-fi, and play too much chess. This site is partly portfolio, partly notebook.
             </p>
           </div>
         </div>

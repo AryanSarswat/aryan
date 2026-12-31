@@ -7,4 +7,4 @@ start: 2024
 end: 2024
 ---
 
-I built Image2Text pipelines with VLMs and shipped an image ranking system that produced a significant revenue lift.
+I shipped a vision-language pipeline to production image ranking, adding $5.4M in gross profit.

@@ -3,6 +3,8 @@ import { experiences, isCurrent } from "../../data/experiences";
 import { part } from "../../lib/agentBuild";
 import Sig from "../ui/Sig";
 
+const base = import.meta.env.BASE_URL;
+
 const HOME = "src/components/pages/HomePage.tsx";
 // the ongoing role that started last, so adding a new job updates the hero even before the old one gets an end year
 const role = experiences.filter(isCurrent).sort((a, b) => b.start - a.start)[0];
@@ -29,27 +31,35 @@ export default function HomePage() {
     <section id="top" className="hero" data-src={HOME}>
       <div className="container hero__inner">
         <Sig by={[["writer", "headline and lead"], ["builder", "buttons"], ["planner", "role"]]} />
-        <h1 {...part("writer", "write", "wrote the headline")}>
-          Aryan Sarswat
-        </h1>
-        <p className="lead" {...part("writer", "write", "wrote the lead in the PRODUCT.md voice")}>
-          I build agentic systems for travel and write about the work.
-        </p>
-        <div className="hero__actions" {...part("builder", "box", "built 2 buttons")}>
-          <a className="btn btn--primary" href="#/contact">
-            Contact me
-          </a>
-          <a className="btn" href="#/work">
-            See the work
-          </a>
-        </div>
-        <div className="hero__meta">
-          {role && (
-            <span {...part("planner", "box", `set the role from ${role.slug}.md`)} data-src={`src/content/experiences/${role.slug}.md`}>
-              {role.title}, {role.company}
-            </span>
-          )}
-          <span className="num">Seattle, {time}</span>
+        <div className="hero__frame">
+          <div className="hero__meta">
+            {role && (
+              <span {...part("planner", "box", `set the role from ${role.slug}.md`)} data-src={`src/content/experiences/${role.slug}.md`}>
+                {role.title}, {role.company}
+              </span>
+            )}
+            <span className="num">Seattle, {time}</span>
+          </div>
+          <div className="hero__main">
+            <h1 {...part("writer", "write", "wrote the headline")}>
+              Aryan Sarswat
+            </h1>
+            <p className="lead" {...part("writer", "write", "wrote the lead in the PRODUCT.md voice")}>
+              I’m an applied scientist at Expedia Group. I build, evaluate, and personalize LLM agents for travel.
+            </p>
+            <div className="hero__actions" {...part("builder", "box", "built 3 buttons")}>
+              <a className="btn btn--primary" href="#/contact">
+                Contact me
+              </a>
+              <a className="btn" href="#/work">
+                See the work
+              </a>
+              <a className="btn" href={`${base}resume.pdf`} target="_blank" rel="noopener noreferrer">
+                Résumé
+                <span className="visually-hidden"> (PDF, opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

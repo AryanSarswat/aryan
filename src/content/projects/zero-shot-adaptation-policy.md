@@ -1,6 +1,6 @@
 ---
 title: Zero-Shot Adaptation Policy
-order: 3
+order: 4
 category: Robotics/AI
 techStack: [Python, Diffusion Models, LLMs, Reinforcement Learning]
 image: zero_shot_policy/mt10-still.jpg

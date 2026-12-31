@@ -3,8 +3,8 @@ title: Machine Learning Scientist II
 company: Expedia Group
 logo: career/expedia.svg
 category: Industry
-# start is assumed from the MS end date; confirm
 start: 2025
+end: 2026
 ---
 
-I build LLM evaluation frameworks and agentic prompt engineering platforms, and I lead ChatGPT MCP server integrations.
+I built evaluations for agents and MCP servers, fine-tuned open-weight models, and shipped Expedia's travel tools for ChatGPT, Claude, and Meta Muse.

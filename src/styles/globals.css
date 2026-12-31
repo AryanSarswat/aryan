@@ -240,7 +240,7 @@ time,
 
 /* ── Page heads ───────────────────────────────────────────────── */
 .page-head {
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-2xl);
 }
 .page-head h2 {
   max-width: 24ch;
@@ -283,42 +283,43 @@ time,
   text-decoration: none;
   white-space: nowrap;
 }
-.btn:hover {
-  background: var(--color-paper-2);
-}
-.btn:active {
-  transform: translateY(1px);
-}
 .btn--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-ink);
 }
-.btn--primary:hover {
-  background: var(--color-accent-2);
-  border-color: var(--color-accent-2);
-}
 
 /* ── Hero ─────────────────────────────────────────────────────── */
 .hero {
-  min-height: var(--hero-min);
-  display: flex;
-  align-items: center;
-  padding-block: var(--space-3xl);
+  padding-block: var(--space-lg) var(--space-sm);
 }
 .hero__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
   width: 100%;
+}
+.hero__frame {
+  --hero-pad: var(--space-xl);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: var(--rule-hair) solid var(--color-rule-2);
+}
+.hero__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(var(--space-lg), 4vh, var(--space-xl));
+  padding: var(--space-xl) var(--hero-pad);
 }
 .hero__meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-lg);
-  padding-top: var(--space-sm);
-  border-top: var(--rule-bar) solid var(--color-rule-2);
+  padding: var(--space-sm) var(--hero-pad);
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -328,7 +329,7 @@ time,
 }
 .hero h1 {
   max-width: none;
-  font-size: clamp(2.75rem, 9.5vw, 9rem);
+  font-size: clamp(2.5rem, 7.5vw, 7rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
   color: var(--color-ink);
@@ -349,6 +350,9 @@ time,
   padding-top: var(--space-xs);
 }
 @media (max-width: 40rem) {
+  .hero__frame {
+    --hero-pad: var(--space-md);
+  }
   .hero__meta {
     flex-direction: column;
     gap: var(--space-xs);
@@ -375,6 +379,9 @@ time,
   color: var(--color-muted);
 }
 .sheet__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: var(--text-sm);
@@ -734,22 +741,33 @@ time,
   align-items: center;
   gap: var(--space-2xs);
 }
-.carousel__dot {
-  min-width: 40px;
+.carousel__index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.carousel__index button {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  width: 100%;
   min-height: 48px;
+  padding: var(--space-sm) 0;
   border: 0;
-  border-bottom: var(--rule-bar) solid transparent;
+  border-top: var(--rule-bar) solid var(--color-rule);
   background: none;
   color: var(--color-muted);
   font-size: var(--text-sm);
+  text-align: left;
   cursor: pointer;
 }
-.carousel__dot:hover,
-.carousel__dot[aria-current="true"] {
+.carousel__index button:hover,
+.carousel__index button[aria-current="true"] {
   color: var(--color-ink);
 }
-.carousel__dot[aria-current="true"] {
-  border-bottom-color: var(--color-accent);
+.carousel__index button[aria-current="true"] {
+  border-top-color: var(--color-accent);
 }
 
 /* ── Career ───────────────────────────────────────────────────── */
@@ -856,7 +874,7 @@ time,
   padding: 0 0 25vh;
 }
 .flight__step {
-  min-height: 50vh;
+  min-height: 38vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -873,12 +891,29 @@ time,
 .flight__step[aria-current="step"] .record__year {
   color: var(--color-accent);
 }
+/* The stage fills the window behind the text, which keeps its own column on top. */
+.flight > * {
+  grid-row: 1;
+}
+.flight__steps {
+  grid-column: 1;
+  position: relative;
+  z-index: var(--z-base);
+}
 .flight__stage {
+  grid-column: 1 / -1;
   position: sticky;
   top: 0;
+  width: 100vw;
   height: calc(100dvh - var(--dock-h));
-  /* plates nearest the camera fade at the container edge instead of being cut off */
-  mask-image: linear-gradient(to right, #000 82%, transparent);
+  margin-inline: calc(50% - 50vw);
+  pointer-events: none;
+  /* faint behind the text, and no hard edge where the section starts and ends */
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25) 41%, #000 49%), linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+#career {
+  overflow-x: clip; /* 100vw includes the scrollbar */
 }
 
 /* ── Skills ───────────────────────────────────────────────────── */
@@ -1387,40 +1422,162 @@ body {
   padding: var(--space-2xs);
 }
 .tweaks__field {
-  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
 }
 .tweaks__label {
-  display: block;
-  margin-bottom: var(--space-2xs);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-muted);
 }
-.tweaks__row {
-  display: flex;
-  gap: var(--space-2xs);
+
+/* ── Switch: an on/off setting with a sliding knob ────────────── */
+.switch {
+  --knob: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
 }
-.tweaks__row button {
-  flex: 1;
-  min-height: 40px;
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-ink-2);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
+.switch:focus-visible {
+  outline: none;
 }
-.tweaks__row button:hover {
-  background: var(--color-paper-2);
+.switch:focus-visible .switch__track {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
-.tweaks__row button[aria-pressed="true"] {
-  border-color: var(--color-accent);
-  color: var(--color-ink);
+.switch__track {
+  display: block;
+  width: 48px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--color-muted);
+  transition: background-color var(--dur-short), filter var(--dur-short);
 }
-.tweaks__row button:active {
-  transform: translateY(1px);
+.switch__knob {
+  display: grid;
+  place-items: center;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2a313d;
+  transition: transform var(--dur-short) var(--ease-out), width var(--dur-short) var(--ease-out);
 }
-.tweaks__row button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+.switch[aria-checked="true"] .switch__track {
+  background: #3f78ea; /* 3:1 or better against the paper and the knob in both themes */
+}
+.switch[aria-checked="true"] .switch__knob {
+  transform: translateX(20px);
+}
+/* Pressed, the knob stretches toward the other side. */
+.switch:active .switch__knob {
+  width: 28px;
+}
+.switch[aria-checked="true"]:active .switch__knob {
+  transform: translateX(16px);
+}
+
+/* ── Response: what can be pressed lights up, grows a little, and gives when pressed ── */
+:root {
+  --grow: 1.04;
+  --press: 0.97;
+  --nudge: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --grow: 1;
+    --press: 1;
+    --nudge: 0px;
+  }
+}
+.btn,
+.dock__links a,
+.dock__status,
+.dock__btn,
+.build-log__head button,
+.carousel__index button,
+.sheet__link,
+.back-link,
+.page-nav__mast,
+.index a,
+.work-lead,
+.work-row,
+.contact-row {
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro), border-color var(--dur-micro),
+    box-shadow var(--dur-micro), color var(--dur-micro);
+}
+.index__label,
+.contact-row__value,
+.work-row h3,
+.work-lead__media img,
+.work-row__thumb img {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+/* Hover only where a pointer can hover, so a tap on a phone leaves nothing stuck lit. */
+@media (hover: hover) {
+  .btn:hover {
+    transform: scale(var(--grow));
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 16%, var(--color-paper));
+  }
+  .btn--primary:hover {
+    border-color: var(--color-accent-2);
+    background: var(--color-accent-2);
+  }
+  .dock__links a:hover {
+    border-bottom-color: var(--color-accent);
+    transform: scale(var(--grow));
+  }
+  .dock__status:hover {
+    border-color: var(--color-accent);
+  }
+  .switch:hover .switch__track {
+    filter: brightness(1.12);
+  }
+  .carousel__index button:hover {
+    border-top-color: var(--color-accent);
+    background: var(--color-paper-2);
+  }
+  .page-nav__mast:hover {
+    transform: scale(var(--grow));
+  }
+  /* Rows light up edge to edge; the solid side shadows only extend the fill into the gutter. */
+  .index a:hover,
+  .work-row:hover,
+  .contact-row:hover {
+    background: var(--color-paper-2);
+    box-shadow: calc(-1 * var(--space-md)) 0 0 var(--color-paper-2), var(--space-md) 0 0 var(--color-paper-2);
+  }
+  .index a:hover .index__label,
+  .work-row:hover h3,
+  .contact-row:hover .contact-row__value {
+    transform: translateX(var(--nudge));
+  }
+  .work-lead:hover .work-lead__media img,
+  .work-row:hover .work-row__thumb img {
+    transform: scale(var(--grow));
+  }
+}
+.page-nav__mast {
+  transform-origin: 0 50%;
+}
+.btn:active,
+.dock__links a:active,
+.dock__status:active,
+.dock__btn:active,
+.build-log__head button:active,
+.carousel__index button:active,
+.sheet__link:active,
+.back-link:active,
+.page-nav__mast:active {
+  transform: scale(var(--press));
 }

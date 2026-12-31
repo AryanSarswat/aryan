@@ -26,7 +26,7 @@ interface Hooks {
 
 const CANCELLED = new Error("build cancelled");
 const SHOWN = "inset(-8px -8px -8px -8px)";
-const PATIENCE = 900; // ms a part may sit in view unbuilt before it simply appears
+const PATIENCE = 1800; // ms a part may sit in view unbuilt before it builds itself
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const onScreen = (el: Element) => {
   const r = el.getBoundingClientRect();
@@ -55,6 +55,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   const scopes = new Map<Element, { left: number; planned: boolean }>();
   const parts = new Map<HTMLElement, Element>(); // tracked part -> its section, kept so a detached part can still find it
   const waiting = new Set<HTMLElement>();
+  const claimed = new WeakSet<HTMLElement>(); // an agent is on its way, so patience no longer applies
   const anims = new Set<Animation>();
 
   // Hide first: getAnimations() flushes styles, and parts styled visible would fade out instead of starting hidden.
@@ -159,7 +160,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
     const range = document.createRange();
     range.selectNodeContents(el);
     const textRight = Math.min(r.right, range.getBoundingClientRect().right);
-    const ms = Math.min(1400, 280 + (el.textContent ?? "").length * (rows > 1 ? 3 : 10));
+    const ms = Math.min(1000, 280 + (el.textContent ?? "").length * (rows > 1 ? 3 : 10));
     if (c) {
       c.style.transition = `transform ${ms}ms linear`;
       if (rows > 1) place(c, r.left + scrollX, r.bottom + scrollY - 16);
@@ -198,8 +199,10 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
     const who = el.dataset.agent as Agent;
     // A part already shown (focused, or kept waiting past PATIENCE) is only logged, not animated again.
     if (!el.dataset.state) {
+      claimed.add(el);
       await go(who, el);
-      await reveal(who, el);
+      // Focus may have shown it while the cursor travelled; replaying it would make it flash.
+      if (!el.dataset.state) await reveal(who, el);
     }
     el.dataset.state = "done";
     if (el.dataset.log) await log(who, el.dataset.log);
@@ -208,6 +211,21 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   };
   const show = (el: HTMLElement) => {
     if (!stopped && !el.dataset.state) el.dataset.state = "done";
+  };
+  // Out of patience: a skimming reader still sees the part being built, quickly and without a cursor.
+  const hurry = async (el: HTMLElement) => {
+    if (stopped || el.dataset.state) return;
+    if (fast || !onScreen(el) || el.dataset.build === "parts") return show(el);
+    el.dataset.state = "active";
+    try {
+      await animateIn(el, [{ clipPath: "inset(-8px 100% -8px -8px)" }, { clipPath: SHOWN }], {
+        duration: 400,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      });
+      el.dataset.state = "done";
+    } catch (e) {
+      if (e !== CANCELLED) throw e;
+    }
   };
   // Keyboard focus never lands on a hidden part: focusing one shows it at once.
   const onFocus = (e: FocusEvent) => {
@@ -218,7 +236,9 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
 
   const enqueue = (el: HTMLElement) => {
     const scope = parts.get(el)!;
-    if (!fast) setTimeout(() => show(el), PATIENCE);
+    // Behind a queue, a part would scroll past unseen; it waits less and builds itself.
+    const patience = queues.get(el.dataset.agent as Agent)!.length ? PATIENCE / 3 : PATIENCE;
+    if (!fast) setTimeout(() => claimed.has(el) || void hurry(el), patience);
     const s = scopes.get(scope)!;
     if (!s.planned) {
       s.planned = true;
@@ -234,7 +254,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
         io.unobserve(e.target);
         enqueue(e.target as HTMLElement);
       }),
-    { rootMargin: "0px 0px -12% 0px" }
+    { rootMargin: "0px 0px -60px 0px" }
   );
 
   const track = (el: HTMLElement) => {
@@ -305,6 +325,7 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
         if (!c) return;
         delete c.dataset.busy;
         c.style.transition = "";
+        c.style.transform = ""; // a cursor left far down a long page would stretch a shorter one
       });
     },
   };

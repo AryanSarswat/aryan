@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { useHashRoute, parseRoute } from "./hooks/useHashRoute";
 import Nav from "./components/layout/Nav";
 import PageFooterNav from "./components/layout/PageFooterNav";
@@ -11,27 +11,39 @@ import CareerPage from "./components/pages/CareerPage";
 import SkillsPage from "./components/pages/SkillsPage";
 import ContactPage from "./components/pages/ContactPage";
 import AgentBuild from "./components/ui/AgentBuild";
+import Switch from "./components/ui/Switch";
 
 interface Tweaks {
   theme: "light" | "dark";
   density: "compact" | "spacious";
 }
 
-const TWEAK_DEFAULTS: Tweaks = {
-  theme: "dark",
-  density: "spacious",
-};
+const THEME_KEY = "theme";
+const PAPER = { dark: "#0f131a", light: "#f4f6f9" }; // --color-paper in tokens.css
+
+/** Night unless the reader picked day on an earlier visit. */
+function initialTweaks(): Tweaks {
+  let theme: Tweaks["theme"] = "dark";
+  try {
+    if (localStorage.getItem(THEME_KEY) === "light") theme = "light";
+  } catch {
+    // storage blocked: the choice lasts for this visit only
+  }
+  return { theme, density: "spacious" };
+}
 
 export default function App() {
-  const [tweaks, setTweaks] = useState<Tweaks>(TWEAK_DEFAULTS);
+  const [tweaks, setTweaks] = useState<Tweaks>(initialTweaks);
   const hash = useHashRoute();
   const route = parseRoute(hash);
 
-  useEffect(() => {
+  // Layout effect so a remembered day theme never flashes night first.
+  useLayoutEffect(() => {
     const classes: string[] = [];
     if (tweaks.theme === "light") classes.push("theme-light");
     if (tweaks.density === "compact") classes.push("density-compact");
     document.body.className = classes.join(" ");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", PAPER[tweaks.theme]);
   }, [tweaks]);
 
   // One scrolling page: a section route like #/work scrolls to its section; essays open at the top.
@@ -56,6 +68,15 @@ export default function App() {
 
   const updateTweak = <K extends keyof Tweaks>(key: K, value: Tweaks[K]) => {
     setTweaks((prev) => ({ ...prev, [key]: value }));
+  };
+  const nextTheme = tweaks.theme === "dark" ? "light" : "dark";
+  const switchTheme = () => {
+    updateTweak("theme", nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // storage blocked: the choice lasts for this visit only
+    }
   };
 
   const page: ReactNode =
@@ -91,6 +112,7 @@ export default function App() {
         <div className="container dock__inner">
           <Nav route={route} />
           <AgentBuild page={route.type === "article" ? `essay/${route.slug}` : "home"} />
+          <Switch label="Dark mode" checked={tweaks.theme === "dark"} onChange={switchTheme} dayNight />
         </div>
       </div>
       <main id="main" tabIndex={-1}>
@@ -130,33 +152,22 @@ function TweaksPanel({
       </div>
 
       <div className="tweaks__field">
-        <span className="tweaks__label">Theme</span>
-        <div className="tweaks__row">
-          {(["light", "dark"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => updateTweak("theme", t)}
-              aria-pressed={tweaks.theme === t}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <span className="tweaks__label">Dark mode</span>
+        <Switch
+          label="Dark mode"
+          checked={tweaks.theme === "dark"}
+          onChange={(on) => updateTweak("theme", on ? "dark" : "light")}
+          dayNight
+        />
       </div>
 
       <div className="tweaks__field">
-        <span className="tweaks__label">Density</span>
-        <div className="tweaks__row">
-          {(["compact", "spacious"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => updateTweak("density", t)}
-              aria-pressed={tweaks.density === t}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+        <span className="tweaks__label">Compact spacing</span>
+        <Switch
+          label="Compact spacing"
+          checked={tweaks.density === "compact"}
+          onChange={(on) => updateTweak("density", on ? "compact" : "spacious")}
+        />
       </div>
     </aside>
   );
