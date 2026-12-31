@@ -26,7 +26,7 @@ interface Hooks {
 
 const CANCELLED = new Error("build cancelled");
 const SHOWN = "inset(-8px -8px -8px -8px)";
-const PATIENCE = 1800; // ms a part may sit in view unbuilt before it simply appears
+const PATIENCE = 1800; // ms a part may sit in view unbuilt before it builds itself
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const onScreen = (el: Element) => {
   const r = el.getBoundingClientRect();
@@ -212,6 +212,21 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
   const show = (el: HTMLElement) => {
     if (!stopped && !el.dataset.state) el.dataset.state = "done";
   };
+  // Out of patience: a skimming reader still sees the part being built, quickly and without a cursor.
+  const hurry = async (el: HTMLElement) => {
+    if (stopped || el.dataset.state) return;
+    if (fast || !onScreen(el) || el.dataset.build === "parts") return show(el);
+    el.dataset.state = "active";
+    try {
+      await animateIn(el, [{ clipPath: "inset(-8px 100% -8px -8px)" }, { clipPath: SHOWN }], {
+        duration: 400,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      });
+      el.dataset.state = "done";
+    } catch (e) {
+      if (e !== CANCELLED) throw e;
+    }
+  };
   // Keyboard focus never lands on a hidden part: focusing one shows it at once.
   const onFocus = (e: FocusEvent) => {
     const el = (e.target as Element).closest?.<HTMLElement>("[data-build]");
@@ -221,7 +236,9 @@ export function runBuild(root: HTMLElement, animate: boolean, hooks: Hooks) {
 
   const enqueue = (el: HTMLElement) => {
     const scope = parts.get(el)!;
-    if (!fast) setTimeout(() => claimed.has(el) || show(el), PATIENCE);
+    // Behind a queue, a part would scroll past unseen; it waits less and builds itself.
+    const patience = queues.get(el.dataset.agent as Agent)!.length ? PATIENCE / 3 : PATIENCE;
+    if (!fast) setTimeout(() => claimed.has(el) || void hurry(el), patience);
     const s = scopes.get(scope)!;
     if (!s.planned) {
       s.planned = true;

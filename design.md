@@ -32,7 +32,7 @@ Agent colours: planner = accent, builder = ink, writer violet, tester green (per
 - The set pieces: the agents' build, the Career flythrough (scroll-driven, 3D, filling the window behind the text), the Work ring (drag, inertia, snap). Everything else moves only in response to the reader.
 - The build is on demand: each `[data-build]` part joins its agent's queue as it scrolls in (`src/lib/agentBuild.ts`). Writer types text, builder boxes blocks in and places 3D pieces (`data-built`), planner logs the plan, tester measures contrast and control names live, then reveals the section's signature.
 - Once per page per session; reduced motion, Skip and repeat visits build instantly but still fill the log.
-- The build should be seen: cursors travel 450ms and text writes for up to 1s. A part in view waits at most 1.8s for its agent, then simply appears; it never plays twice.
+- The build should be seen: cursors travel 450ms and text writes for up to 1s. A part in view waits at most 1.8s for its agent (0.6s when that agent has a queue), then wipes in by itself in 400ms; it never plays twice.
 - The flythrough is a place, not a backdrop: aurora over a grid valley, dust that streaks with scroll speed, and one lit trail joining the plates. Plates glow blue for work and amber for school, and dissolve before the camera passes them, the stage dims behind the text, and the camera leans slightly with the mouse.
 - 3D runs only at 60rem+ with motion allowed and WebGL2, and loads a screen before it is needed; otherwise the HTML lists show.
 
